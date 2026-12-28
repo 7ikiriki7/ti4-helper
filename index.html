@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twilight Imperium table helper</title>
+<meta name="claude:search" content="A phone helper for learning Twilight Imperium 4th Edition with five players. It has the goal, a setup checklist, rules in play order and a quick reference for combat, units and strategy cards.">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f8;--card:#fff;--ink:#181b33;--mute:#565b7a;--line:#c9cde3;--gold:#8a5a00;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10132b;--card:#1a1e3d;--ink:#eceefa;--mute:#a7acd0;--line:#343a66;--gold:#f0b84a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10132b;--card:#1a1e3d;--ink:#eceefa;--mute:#a7acd0;--line:#343a66;--gold:#f0b84a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Source Sans 3',system-ui,sans-serif}
+h1,h2,summary,nav button{font-family:'Saira Semi Condensed',system-ui,sans-serif}
+h1{font-size:1.5rem;margin:0;padding:14px 16px 6px}
+h2{color:var(--gold);font-size:1.2rem;margin:22px 0 8px}
+nav{position:sticky;top:env(safe-area-inset-top,0);display:flex;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-size:1rem;padding:12px 0}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+main{padding:0 16px 40px;max-width:640px;margin:auto}
+section{display:none}section.on{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:0 12px}
+summary{font-size:1.08rem;padding:12px 0;cursor:pointer}
+details>:last-child{margin-bottom:12px}
+ul,ol{padding-left:20px}li{margin:5px 0}
+label{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+input:checked+span{color:var(--mute);text-decoration:line-through}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 3px;border-bottom:1px solid var(--line);text-align:left}
+p.n{color:var(--mute)}
+</style></head><body>
+<h1>Twilight Imperium, 5 players</h1>
+<nav id="nav"></nav>
+<main>
+<section data-t="Goal">
+<h2>Be first to 10 victory points</h2>
+<p>You lead a galactic faction. The game ends <b>as soon as someone reaches 10 points</b>. Fighting helps, but objectives win.</p>
+<h2>Where points come from</h2>
+<ul>
+<li><b>Public objectives:</b> open to everyone. Stage I is worth 1, stage II is worth 2. Score 1 per status phase.</li>
+<li><b>Secret objectives:</b> yours alone, 1 point each. Score 1 per status phase, or in the phase it names.</li>
+<li><b>Mecatol Rex:</b> the first player to take it pays 6 influence and gets 1 point.</li>
+<li><b>Imperial card</b>, some agendas and relics.</li>
+</ul>
+<p class="n">You normally need to control all planets in your home system to score public objectives.</p>
+<h2>First-game advice</h2>
+<ul><li>Read the public objectives before every decision.</li><li>Expand into nearby planets in round 1.</li><li>Trade often. Neighbors can deal on either player’s turn.</li></ul>
+</section>
+<section data-t="Setup">
+<h2>Map</h2>
+<p><b>With Prophecy of Kings or Thunder’s Edge:</b> place the hyperlane tiles as in the 5-player diagram. Deal each player 3 blue and 2 red tiles. No bonus trade goods.</p>
+<p><b>Base game only:</b> deal 4 blue and 2 red each, plus 1 red face up beside Mecatol Rex. Give the starting-position trade goods shown in the diagram.</p>
+<h2>Checklist</h2>
+<div id="list"></div>
+<p><button id="reset">Clear checklist</button></p>
+</section>
+<section data-t="Rules">
+<h2>A round, in order</h2>
+<details open><summary>1. Strategy phase</summary><p>Starting with the speaker and going clockwise, each player takes <b>one</b> strategy card. Put 1 trade good on each of the 3 cards left over. The card’s number sets turn order, lowest first.</p></details>
+<details><summary>2. Action phase</summary><p>Take turns doing <b>one</b> of these:</p><ul><li><b>Tactical action:</b> move, fight, build (below).</li><li><b>Strategic action:</b> play your strategy card. You get the main ability; others may use the secondary, usually for 1 strategy token.</li><li><b>Component action:</b> a card or ability marked “Action”.</li><li><b>Pass:</b> only after using your strategy card. You’re out until next phase but can still use secondaries.</li></ul></details>
+<details><summary>Tactical action steps</summary><ol><li><b>Activate:</b> put a tactic token on a system without your token.</li><li><b>Move</b> ships into it. Ships in your other activated systems can’t move. You can’t pass through enemy ships.</li><li><b>Space cannon</b> fire, then <b>space combat</b>.</li><li><b>Invasion:</b> bombard, land ground forces, fight for planets.</li><li><b>Production:</b> build at your space docks there.</li></ol></details>
+<details><summary>3. Status phase</summary><ol><li>Score objectives, in initiative order</li><li>Reveal a new public objective</li><li>Draw 1 action card each</li><li>Remove command tokens from the board</li><li>Gain 2 command tokens and redistribute</li><li>Ready all cards</li><li>Repair damaged units</li><li>Return strategy cards</li></ol></details>
+<details><summary>4. Agenda phase</summary><p>Only after someone has taken Mecatol Rex. Vote on 2 agendas, one at a time, by exhausting planets for their influence. Then ready planets.</p></details>
+<h2>Core ideas</h2>
+<details><summary>Planets: resources and influence</summary><p>Exhaust a planet to spend <b>resources</b> (building, technology) or <b>influence</b> (command tokens, votes). Trade goods count as either, but can’t be used to vote.</p></details>
+<details><summary>Command tokens</summary><ul><li><b>Tactic:</b> your tactical actions.</li><li><b>Fleet:</b> the number of non-fighter ships allowed per system.</li><li><b>Strategy:</b> secondaries and some abilities.</li></ul></details>
+<details><summary>Thunder’s Edge extras</summary><p>Players fill an expedition track to unlock faction breakthroughs. When it is full, the planet Thunder’s Edge enters the map. See its rulebook for the Fracture and galactic events.</p></details>
+</section>
+<section data-t="Quick ref">
+<h2>Strategy cards</h2>
+<table><tr><th>#<th>Card<th>Main use
+<tr><td>1<td>Leadership<td>Gain command tokens
+<tr><td>2<td>Diplomacy<td>Protect a system, ready planets
+<tr><td>3<td>Politics<td>Pick speaker, draw action cards
+<tr><td>4<td>Construction<td>Build structures
+<tr><td>5<td>Trade<td>Trade goods and commodities
+<tr><td>6<td>Warfare<td>Extra flexibility with tokens and fleets
+<tr><td>7<td>Technology<td>Research
+<tr><td>8<td>Imperial<td>Score points or draw a secret</table>
+<p class="n">Construction and Warfare differ in Thunder’s Edge, so read the card on the table.</p>
+<h2>Units</h2>
+<p class="n">Roll a d10 per die. Hit on the combat number or higher. Faction sheets and upgrades override these.</p>
+<table><tr><th>Unit<th>Cost<th>Hit<th>Move<th>Carry
+<tr><td>Infantry<td>1 for 2<td>8<td>–<td>–
+<tr><td>Mech<td>2<td>6<td>–<td>–
+<tr><td>Fighter<td>1 for 2<td>9<td>–<td>–
+<tr><td>Destroyer<td>1<td>9<td>2<td>–
+<tr><td>Cruiser<td>2<td>7<td>2<td>–
+<tr><td>Carrier<td>3<td>9<td>1<td>4
+<tr><td>Dreadnought<td>4<td>5<td>1<td>1
+<tr><td>War sun<td>12<td>3 (×3)<td>2<td>6
+<tr><td>Flagship<td>8<td colspan="3">See your faction sheet</table>
+<h2>Space combat</h2>
+<ol><li>First round only: anti-fighter barrage</li><li>Attacker, then defender, may announce a retreat</li><li>Both roll</li><li>Both assign hits to their own units</li><li>Retreat, or repeat until one side is gone</li></ol>
+<p>Dreadnoughts, war suns and flagships can usually sustain damage to absorb 1 hit.</p>
+</section>
+</main>
+<script>
+const items=["Pick factions and colors; take faction sheets, units and cards","Choose a speaker at random","Put Mecatol Rex in the center with the custodians token on it","Build the map (see above), placing home systems","Shuffle action, agenda, objective and strategy decks or cards","Thunder’s Edge: use its Construction and Warfare cards and place its expedition token","Place starting units and take starting technologies from your faction sheet","Each player: 3 tactic, 3 fleet, 2 strategy tokens","Take your home planet cards and starting promissory notes","Deal 2 secret objectives each; keep 1","Lay out 5 stage I and 5 stage II objectives face down","Reveal the first 2 stage I objectives"];
+const get=()=>{try{return JSON.parse(localStorage.getItem('ti'))||{}}catch(e){return{}}},save=v=>{try{localStorage.setItem('ti',JSON.stringify(v))}catch(e){}};
+let done=get();
+const list=document.getElementById('list');
+function draw(){list.innerHTML=items.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${t}</span></label>`).join('')}
+draw();
+list.onchange=e=>{done[e.target.dataset.i]=e.target.checked;save(done)};
+document.getElementById('reset').onclick=()=>{done={};save(done);draw()};
+const secs=[...document.querySelectorAll('section')],nav=document.getElementById('nav');
+function show(n){secs.forEach((s,i)=>s.classList.toggle('on',i==n));[...nav.children].forEach((b,i)=>b.setAttribute('aria-selected',i==n));scrollTo(0,0)}
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.setAttribute('role','tab');b.onclick=()=>show(i);nav.append(b)});
+show(0);
+</script>
+</body></html>
