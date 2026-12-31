@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twilight Imperium table helper</title>
 <meta name="claude:search" content="A phone helper for learning Twilight Imperium 4th Edition with five players. It has the goal, a setup checklist, rules in play order and a quick reference for combat, units and strategy cards.">
@@ -14,7 +14,7 @@ h1,h2,summary,nav button{font-family:'Saira Semi Condensed',system-ui,sans-serif
 h1{font-size:1.5rem;margin:0;padding:14px 16px 6px}
 h2{color:var(--gold);font-size:1.2rem;margin:22px 0 8px}
 nav{position:sticky;top:env(safe-area-inset-top,0);display:flex;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
-nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-size:1rem;padding:12px 0}
+nav{overflow-x:auto;scrollbar-width:thin}nav button{min-width:max-content;padding-left:12px;padding-right:12px;flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-size:1rem;padding:12px 0}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
 main{padding:0 16px 40px;max-width:640px;margin:auto}
 section{display:none}section.on{display:block}
@@ -27,6 +27,7 @@ input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
 input:checked+span{color:var(--mute);text-decoration:line-through}
 table{width:100%;border-collapse:collapse}td,th{padding:7px 3px;border-bottom:1px solid var(--line);text-align:left}
 p.n{color:var(--mute)}
+h3{font-size:1.05rem;margin:14px 0 4px;color:var(--gold)}
 summary.sc{display:list-item;padding:14px 0;line-height:1.35}
 summary.sc small{display:block;font:400 1rem/1.35 'Source Sans 3',system-ui,sans-serif;color:var(--mute);margin-top:3px;padding-left:1.1em}
 </style></head><body>
@@ -122,6 +123,71 @@ summary.sc small{display:block;font:400 1rem/1.35 'Source Sans 3',system-ui,sans
 <h2>Space combat</h2>
 <ol><li>First round only: anti-fighter barrage</li><li>Attacker, then defender, may announce a retreat</li><li>Both roll</li><li>Both assign hits to their own units</li><li>Retreat, or repeat until one side is gone</li></ol>
 <p>Dreadnoughts, war suns and flagships can usually sustain damage to absorb 1 hit.</p>
+</section>
+<section data-t="Factions">
+<h2>Faction abilities & tactics</h2>
+<p class="n">Base-game faction abilities, with practical tips. Expansion components and faction upgrades may add options. Your faction sheet and current codex take precedence.</p>
+<details class="faction"><summary class="sc"><b>The Emirates of Hacan</b><small>Trade and negotiation</small></summary>
+<h3>Abilities</h3><ul>
+<li><b>Masters of Trade:</b> Resolve the Trade strategy card secondary without spending a command token.</li>
+<li><b>Guild Ships:</b> Negotiate transactions with players even when you are not neighbours.</li>
+<li><b>Arbiters:</b> You may exchange action cards as part of transactions.</li>
+</ul><h3>Tactics</h3><ul>
+<li>Offer commodity exchanges early; six commodities give you strong bargaining power.</li>
+<li>Trade beyond your neighbours and negotiate deals that support objectives, not just income.</li>
+<li>Keep a reserve of trade goods for technology, fleets and scoring requirements.</li>
+</ul><h3>Watch out for</h3><ul>
+<li>Do not give away victory-critical action cards or fund a rival’s winning turn.</li>
+<li>Your economy is powerful, but you still need planets and objectives.</li>
+</ul></details>
+<details class="faction"><summary class="sc"><b>The Xxcha Kingdom</b><small>Defence and political leverage</small></summary>
+<h3>Abilities</h3><ul>
+<li><b>Peace Accords:</b> After you resolve the primary or secondary ability of Diplomacy, you may gain control of one planet other than Mecatol Rex that does not contain units and is in a system adjacent to a planet you control.</li>
+<li><b>Quash:</b> When an agenda is revealed, you may spend 1 token from your strategy pool to discard that agenda and reveal another.</li>
+</ul><h3>Tactics</h3><ul>
+<li>Use Diplomacy to protect a valuable system and look for a nearby unoccupied planet to claim with Peace Accords.</li>
+<li>Build a defensible position with PDS and your faction flagship; discourage attacks without spending your entire economy on war.</li>
+<li>Reserve a strategy token for Quash when an agenda could seriously hurt your position.</li>
+</ul><h3>Watch out for</h3><ul>
+<li>Peace Accords cannot take a planet with units or Mecatol Rex.</li>
+<li>Avoid overinvesting in defence while falling behind on objectives.</li>
+</ul></details>
+<details class="faction"><summary class="sc"><b>The Federation of Sol</b><small>Expansion and ground control</small></summary>
+<h3>Abilities</h3><ul>
+<li><b>Orbital Drop:</b> ACTION: Spend 1 token from your strategy pool to place 2 infantry from reinforcements on 1 planet you control.</li>
+<li><b>Versatile:</b> When you gain command tokens during the status phase, gain 1 additional command token.</li>
+</ul><h3>Tactics</h3><ul>
+<li>Use your strong starting carriers and infantry to claim multiple planets early.</li>
+<li>Reinforce important planets with Orbital Drop, especially contested objectives.</li>
+<li>Exploit your extra command token each status phase to keep expanding and following useful secondaries.</li>
+</ul><h3>Watch out for</h3><ul>
+<li>Orbital Drop is a component action, not a tactical move.</li>
+<li>Do not leave fleets exposed while concentrating only on ground troops.</li>
+</ul></details>
+<details class="faction"><summary class="sc"><b>Sardakk N’orr</b><small>Combat and conquest</small></summary>
+<h3>Abilities</h3><ul>
+<li><b>Unrelenting:</b> Apply +1 to the result of each of your units’ combat rolls.</li>
+</ul><h3>Tactics</h3><ul>
+<li>Take advantage of your combat bonus, but build enough carriers and movement to reach objectives.</li>
+<li>Choose fights that secure useful planets, rather than fighting only because you are favoured.</li>
+<li>Use upgraded Exotrireme dreadnoughts and Valkyrie Particle Weave when their technology requirements and your objectives justify the investment.</li>
+</ul><h3>Watch out for</h3><ul>
+<li>You start without technology; plan research carefully.</li>
+<li>A combat advantage does not compensate for poor positioning or weak transport capacity.</li>
+</ul></details>
+<details class="faction"><summary class="sc"><b>The Universities of Jol-Nar</b><small>Research and flexible technology</small></summary>
+<h3>Abilities</h3><ul>
+<li><b>Fragile:</b> Apply -1 to the result of each of your units’ combat rolls.</li>
+<li><b>Brilliant:</b> When you spend a command token on the Technology strategy card secondary, you may resolve its primary instead.</li>
+<li><b>Analytical:</b> When researching a non-unit-upgrade technology, you may ignore 1 prerequisite.</li>
+</ul><h3>Tactics</h3><ul>
+<li>Budget for Technology secondaries: Brilliant lets you gain the primary effect even without choosing the card.</li>
+<li>Research towards public objectives and useful upgrades, using Analytical to skip a prerequisite where allowed.</li>
+<li>Defend key systems with positioning, PDS and adequate fleets; Fragile makes direct combat riskier.</li>
+</ul><h3>Watch out for</h3><ul>
+<li>Analytical does not apply to unit upgrades.</li>
+<li>Do not research technologies without a scoring or strategic purpose.</li>
+</ul></details>
 </section>
 </main>
 <script>
