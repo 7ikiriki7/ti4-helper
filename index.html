@@ -27,6 +27,8 @@ input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
 input:checked+span{color:var(--mute);text-decoration:line-through}
 table{width:100%;border-collapse:collapse}td,th{padding:7px 3px;border-bottom:1px solid var(--line);text-align:left}
 p.n{color:var(--mute)}
+summary.sc{display:list-item;padding:14px 0;line-height:1.35}
+summary.sc small{display:block;font:400 1rem/1.35 'Source Sans 3',system-ui,sans-serif;color:var(--mute);margin-top:3px;padding-left:1.1em}
 </style></head><body>
 <h1>Twilight Imperium, 5 players</h1>
 <nav id="nav"></nav>
@@ -96,36 +98,15 @@ p.n{color:var(--mute)}
 </section>
 <section data-t="Quick ref">
 <h2>Strategy cards</h2>
-<table><tr><th>#<th>Card<th>Main use
-<tr><td>1<td>Leadership<td>Gain command tokens
-<tr><td>2<td>Diplomacy<td>Protect a system, ready planets
-<tr><td>3<td>Politics<td>Pick speaker, draw action cards
-<tr><td>4<td>Construction<td>Build structures
-<tr><td>5<td>Trade<td>Trade goods and commodities
-<tr><td>6<td>Warfare<td>Extra flexibility with tokens and fleets
-<tr><td>7<td>Technology<td>Research
-<tr><td>8<td>Imperial<td>Score points or draw a secret</table>
-<h2>Secondary abilities</h2>
-<p>What everyone else can do when a card is played.</p>
-<table><tr><th>Card<th>Cost<th>You get
-<tr><td>1 Leadership<td>3 influence each, no strategy token<td>1 command token per 3 influence
-<tr><td>2 Diplomacy<td>1 token<td>Ready up to 2 planets
-<tr><td>3 Politics<td>1 token<td>Draw 2 action cards
-<tr><td>4 Construction<td>1 token<td>Thunder’s Edge: place 1 structure. Older: put the token in a system and place 1 PDS or space dock there
-<tr><td>5 Trade<td>1 token, free if chosen<td>Refill commodities
-<tr><td>6 Warfare<td>1 token plus build costs<td>Produce in your home system (older: at 1 home space dock)
-<tr><td>7 Technology<td>1 token and 4 resources<td>Research 1 technology
-<tr><td>8 Imperial<td>1 token<td>Draw 1 secret objective</table>
-<p class="n">“Token” means one from your strategy pool.</p>
-<p><b>How to play them:</b> on your turn, take a strategic action to resolve your card’s <b>primary</b>. Then each other player, clockwise, may use the <b>secondary</b>, usually by spending 1 strategy token. The card is then used up for the round. You must play it before you pass.</p>
-<details><summary>1. Leadership</summary><p><b>You:</b> gain 3 command tokens, plus 1 per 3 influence spent.<br><b>Others:</b> gain 1 per 3 influence spent. No strategy token needed.<br><b>Pick it:</b> when you’re short of tokens.</p></details>
-<details><summary>2. Diplomacy</summary><p><b>You:</b> choose a system with your planet (not Mecatol Rex); everyone else puts a command token there. Ready up to 2 planets.<br><b>Others:</b> 1 token to ready up to 2 planets.<br><b>Pick it:</b> to block an attack or reuse planets.</p></details>
-<details><summary>3. Politics</summary><p><b>You:</b> give the speaker token to someone who isn’t speaker, draw 2 action cards, then look at the top 2 agendas and put each on the top or bottom.<br><b>Others:</b> 1 token to draw 2 action cards.<br><b>Pick it:</b> to control who chooses first next round.</p></details>
-<details><summary>4. Construction</summary><p><b>Thunder’s Edge, you:</b> place 1 structure, then either place another or use one space dock’s production. <b>Others:</b> 1 token to place 1 structure.<br><b>Older card, you:</b> place a PDS or space dock, then a PDS. <b>Others:</b> place a token in a system and build 1 PDS or space dock there.<br><b>Pick it:</b> to expand your building.</p></details>
-<details><summary>5. Trade</summary><p><b>You:</b> gain 3 trade goods, refill commodities, and choose who gets the secondary free.<br><b>Others:</b> 1 token to refill commodities.<br><b>Pick it:</b> for money, and to bargain with the free refills.</p></details>
-<details><summary>6. Warfare</summary><p><b>Thunder’s Edge, you:</b> a tactical action without placing a token, even where you already have one. <b>Others:</b> 1 token to produce in your home system.<br><b>Older card, you:</b> take back a token from the board and rearrange your tokens. <b>Others:</b> 1 token to produce at a home space dock.<br><b>Pick it:</b> to act twice with the same ships or system.</p></details>
-<details><summary>7. Technology</summary><p><b>You:</b> research 1 technology, then a second for 6 resources.<br><b>Others:</b> 1 token and 4 resources to research 1.<br><b>Pick it:</b> for upgrades and technology objectives.</p></details>
-<details><summary>8. Imperial</summary><p><b>You:</b> score 1 public objective you meet now. Then gain 1 point if you hold Mecatol Rex, otherwise draw a secret objective.<br><b>Others:</b> 1 token to draw a secret objective.<br><b>Pick it:</b> to score extra points.</p></details>
+<details><summary>How to play a card</summary><p>On your turn, take a strategic action to resolve your card’s <b>primary</b>. Then each other player, clockwise, may use the <b>secondary</b>. The card is then used up for the round. You must play it before you pass. Strategy tokens come from your strategy pool.</p></details>
+<details><summary class="sc"><b>1. Leadership</b><small>Gain command tokens</small></summary><p><b>Primary (you):</b> Gain 3 command tokens, plus 1 per 3 influence spent.</p><p><b>Secondary (others):</b> Gain 1 command token per 3 influence spent.<br><b>Cost:</b> 3 influence per token. No strategy token.</p><p><b>Pick it when:</b> You’re short of tokens.</p></details>
+<details><summary class="sc"><b>2. Diplomacy</b><small>Protect a system, ready planets</small></summary><p><b>Primary (you):</b> Choose a system with your planet (not Mecatol Rex); everyone else puts a command token there. Ready up to 2 planets.</p><p><b>Secondary (others):</b> Ready up to 2 planets.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to block an attack or reuse planets.</p></details>
+<details><summary class="sc"><b>3. Politics</b><small>Pick speaker, draw action cards</small></summary><p><b>Primary (you):</b> Give the speaker token to someone who isn’t speaker, draw 2 action cards, then look at the top 2 agendas and put each on the top or bottom.</p><p><b>Secondary (others):</b> Draw 2 action cards.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to control who chooses first next round.</p></details>
+<details><summary class="sc"><b>4. Construction</b><small>Build structures</small></summary><p><b>Primary (you):</b> <i>Thunder’s Edge:</i> place 1 structure, then either place another or use one space dock’s production.<br><i>Older:</i> place a PDS or space dock, then a PDS.</p><p><b>Secondary (others):</b> <i>Thunder’s Edge:</i> place 1 structure.<br><i>Older:</i> put the token in a system and place 1 PDS or space dock there.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to expand your building.</p></details>
+<details><summary class="sc"><b>5. Trade</b><small>Trade goods and commodities</small></summary><p><b>Primary (you):</b> Gain 3 trade goods, refill commodities, and choose who gets the secondary free.</p><p><b>Secondary (others):</b> Refill your commodities.<br><b>Cost:</b> 1 strategy token, free if the Trade player chooses you.</p><p><b>Pick it when:</b> You want money and something to bargain with.</p></details>
+<details><summary class="sc"><b>6. Warfare</b><small>Extra flexibility with tokens and fleets</small></summary><p><b>Primary (you):</b> <i>Thunder’s Edge:</i> a tactical action without placing a token, even where you already have one.<br><i>Older:</i> take back a token from the board and rearrange your tokens.</p><p><b>Secondary (others):</b> Produce in your home system (older card: at 1 home space dock).<br><b>Cost:</b> 1 strategy token plus build costs.</p><p><b>Pick it when:</b> You want to act twice with the same ships or system.</p></details>
+<details><summary class="sc"><b>7. Technology</b><small>Research</small></summary><p><b>Primary (you):</b> Research 1 technology, then a second for 6 resources.</p><p><b>Secondary (others):</b> Research 1 technology.<br><b>Cost:</b> 1 strategy token and 4 resources.</p><p><b>Pick it when:</b> You want upgrades or technology objectives.</p></details>
+<details><summary class="sc"><b>8. Imperial</b><small>Score points or draw a secret</small></summary><p><b>Primary (you):</b> Score 1 public objective you meet now. Then gain 1 point if you hold Mecatol Rex, otherwise draw a secret objective.</p><p><b>Secondary (others):</b> Draw 1 secret objective.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want extra points.</p></details>
 <h2>Units</h2>
 <p class="n">Roll a d10 per die. Hit on the combat number or higher. Faction sheets and upgrades override these.</p>
 <table><tr><th>Unit<th>Cost<th>Hit<th>Move<th>Carry
