@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twilight Imperium table helper</title>
 <meta name="claude:search" content="A phone helper for learning Twilight Imperium 4th Edition with five players. It has the goal, a setup checklist, rules in play order and a quick reference for combat, units and strategy cards.">
@@ -14,7 +14,7 @@ h1,h2,summary,nav button{font-family:'Saira Semi Condensed',system-ui,sans-serif
 h1{font-size:1.5rem;margin:0;padding:14px 16px 6px}
 h2{color:var(--gold);font-size:1.2rem;margin:22px 0 8px}
 nav{position:sticky;top:env(safe-area-inset-top,0);display:flex;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
-nav{overflow-x:auto;scrollbar-width:thin}nav button{min-width:max-content;padding-left:12px;padding-right:12px;flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-size:1rem;padding:12px 0}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-size:.9rem;padding:12px 0}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
 main{padding:0 16px 40px;max-width:640px;margin:auto}
 section{display:none}section.on{display:block}
@@ -27,7 +27,6 @@ input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
 input:checked+span{color:var(--mute);text-decoration:line-through}
 table{width:100%;border-collapse:collapse}td,th{padding:7px 3px;border-bottom:1px solid var(--line);text-align:left}
 p.n{color:var(--mute)}
-h3{font-size:1.05rem;margin:14px 0 4px;color:var(--gold)}
 summary.sc{display:list-item;padding:14px 0;line-height:1.35}
 summary.sc small{display:block;font:400 1rem/1.35 'Source Sans 3',system-ui,sans-serif;color:var(--mute);margin-top:3px;padding-left:1.1em}
 </style></head><body>
@@ -50,8 +49,7 @@ summary.sc small{display:block;font:400 1rem/1.35 'Source Sans 3',system-ui,sans
 </section>
 <section data-t="Setup">
 <h2>Map</h2>
-<p><b>With Prophecy of Kings or Thunder’s Edge:</b> place the hyperlane tiles as in the 5-player diagram. Deal each player 3 blue and 2 red tiles. No bonus trade goods.</p>
-<p><b>Base game only:</b> deal 4 blue and 2 red each, plus 1 red face up beside Mecatol Rex. Give the starting-position trade goods shown in the diagram.</p>
+<p>Deal 4 blue and 2 red each, plus 1 red face up beside Mecatol Rex. Give the starting-position trade goods shown in the diagram.</p>
 <h2>Checklist</h2>
 <div id="list"></div>
 <p><button id="reset">Clear checklist</button></p>
@@ -83,36 +81,50 @@ summary.sc small{display:block;font:400 1rem/1.35 'Source Sans 3',system-ui,sans
 <details><summary>Tactical action steps</summary><ol><li><b>Activate:</b> put a tactic token on a system without your token.</li><li><b>Move</b> ships into it. Ships in your other activated systems can’t move. You can’t pass through enemy ships.</li><li><b>Space cannon</b> fire, then <b>space combat</b>.</li><li><b>Invasion:</b> bombard, land ground forces, fight for planets.</li><li><b>Production:</b> build at your space docks there.</li></ol></details>
 <details><summary>3. Status phase</summary><ol><li>Score objectives, in initiative order</li><li>Reveal a new public objective</li><li>Draw 1 action card each</li><li>Remove command tokens from the board</li><li>Gain 2 command tokens and redistribute</li><li>Ready all cards</li><li>Repair damaged units</li><li>Return strategy cards</li></ol></details>
 <details><summary>4. Agenda phase</summary><p>Only after someone has taken Mecatol Rex. Vote on 2 agendas, one at a time, by exhausting planets for their influence. Then ready planets.</p></details>
+<h2>Battles, step by step</h2>
+<p>You are the <b>attacker</b> when it’s your turn and you move in. Work down these steps and skip any that don’t apply.</p>
+<details><summary>1. Space cannon offense</summary><p><b>Who:</b> you first, then others clockwise.<br><b>With:</b> PDS and other space cannon units in the system (upgraded PDS II also reach adjacent systems).<br><b>At:</b> another player’s ships. Your cannons can fire at the defender; theirs fire at you. The target chooses which ships take hits.</p></details>
+<details><summary>2. Anti-fighter barrage</summary><p>First round of space combat only. Destroyers (and some others) on both sides fire at enemy <b>fighters</b>.</p></details>
+<details><summary>3. Space combat</summary><p>Happens if two players have ships there. Each round:</p><ol><li>Retreat calls: <b>defender</b> first, then attacker (not if the defender is retreating).</li><li>Both roll for every ship. Attacker rolls first, but all hits count.</li><li>Each player picks which of their own ships take the hits.</li><li>A retreating player now leaves for an adjacent system with no enemy ships where they have units or a planet, adding a command token there.</li></ol><p>Repeat until only one side has ships.</p></details>
+<details><summary>4. Bombardment</summary><p>If you still have ships there, dreadnoughts, war suns and others with bombardment fire at enemy <b>ground forces</b> on planets before landing. A planet with a PDS (planetary shield) is protected unless a war sun is present.</p></details>
+<details><summary>5. Landing and space cannon defense</summary><p>Land infantry from your ships. The defender’s PDS on that planet then fire at your <b>landing troops</b>. Landing on Mecatol Rex for the first time costs 6 influence.</p></details>
+<details><summary>6. Ground combat</summary><p>Both sides roll at once and remove their own losses. No retreat: fight until one side is gone. If you win, you take the planet, exhausted, and enemy PDS and space docks there are destroyed.</p></details>
+<details><summary>Sustain damage</summary><p>Units with this ability can cancel 1 hit by turning on their side. A damaged unit can’t do it again until repaired in the status phase.</p></details>
 <h2>Movement and space hazards</h2>
 <details><summary>Basic movement</summary><ul><li>Ships move into the <b>activated system</b>, up to their move value, one adjacent tile at a time.</li><li>You can’t pass through systems with another player’s ships.</li><li>A ship starting in a system with your command token can’t move, unless that is the active system. You can pass through such systems.</li><li>Carriers and other ships with capacity can pick up fighters and ground forces along the way, but not from other systems that have your command token.</li></ul></details>
-<details><summary>Wormholes</summary><p>Systems with the <b>same letter</b> (alpha, beta, gamma and so on) count as adjacent for movement, neighbors and abilities. Moving between them costs 1 move. PDS II can fire through them. Some factions and cards change this.</p></details>
+<details><summary>Wormholes</summary><p>Systems with the <b>same letter</b> (alpha or beta) count as adjacent for movement, neighbors and abilities. Moving between them costs 1 move. PDS II can fire through them. Some factions and cards change this.</p></details>
 <details><summary>Asteroid field</summary><p><b>Move:</b> can’t move into or through. The Antimass Deflectors technology lets you do both.<br><b>Combat:</b> no change.</p></details>
 <details><summary>Nebula</summary><p><b>Move:</b> can move in only if it is the active system; can’t pass through. A ship starting there has move 1 (bonuses can raise it).<br><b>Combat:</b> the defender adds +1 to ship combat rolls.</p></details>
 <details><summary>Supernova</summary><p>Can’t move into or through.</p></details>
 <details><summary>Gravity rift</summary><p><b>Move:</b> +1 move for a ship passing through or leaving. Roll a die for each such ship as it exits: <b>1–3 destroys it</b> from the board, along with anything it carries.<br><b>Combat:</b> no change.</p></details>
-<details><summary>Entropic scar (Thunder’s Edge)</summary><p>Unit abilities can’t be used by or against units inside, such as space cannon, barrage, bombardment, production or sustain damage. At the start of the status phase, a player with ships there may spend 1 strategy token to gain a faction technology.</p></details>
 <p class="n">A red border on the tile corners marks an anomaly. Faction abilities, technologies and cards can override all of the above.</p>
 <h2>Core ideas</h2>
 <details><summary>Planets: resources and influence</summary><p>Exhaust a planet to spend <b>resources</b> (building, technology) or <b>influence</b> (command tokens, votes). Trade goods count as either, but can’t be used to vote.</p></details>
 <details><summary>Command tokens</summary><ul><li><b>Tactic:</b> your tactical actions.</li><li><b>Fleet:</b> the number of non-fighter ships allowed per system.</li><li><b>Strategy:</b> secondaries and some abilities.</li></ul></details>
-<details><summary>Thunder’s Edge extras</summary><p>Players fill an expedition track to unlock faction breakthroughs. When it is full, the planet Thunder’s Edge enters the map. See its rulebook for the Fracture and galactic events.</p></details>
+</section>
+<section data-t="Factions">
+<h2>Factions</h2>
+<details><summary class="sc"><b>Emirates of Hacan</b><small>Trade and money</small></summary><p><b>Abilities</b></p><ul><li><b>Masters of Trade:</b> use Trade’s secondary without spending a token.</li><li><b>Guild Ships:</b> trade with anyone, not just neighbors.</li><li><b>Arbiters:</b> action cards can be part of deals.</li></ul><p><b>Commodities:</b> 6<br><b>Starting units:</b> 2 carriers, 1 cruiser, 2 fighters, 4 infantry, 1 space dock<br><b>Starting technology:</b> Antimass Deflectors, Sarween Tools<br><b>Faction technology:</b> Production Biomes, Quantum Datahub Node<br><b>Flagship:</b> Wrath of Kenara: after a space combat roll in its system, spend 1 trade good to add +1 to a die.</p><p><b>Tactics:</b> Make deals with everyone and charge for your help. Turn trade goods into ships and favors. Stay friendly while you are rich, as you’re a tempting target.</p></details>
+<details><summary class="sc"><b>Xxcha Kingdom</b><small>Defense and politics</small></summary><p><b>Abilities</b></p><ul><li><b>Peace Accords:</b> after using Diplomacy (primary or secondary), take an empty planet next to one you control, not Mecatol Rex.</li><li><b>Quash:</b> spend 1 strategy token to discard a revealed agenda and draw another.</li></ul><p><b>Commodities:</b> 4<br><b>Starting units:</b> 1 carrier, 2 cruisers, 3 fighters, 4 infantry, 1 PDS, 1 space dock<br><b>Starting technology:</b> Graviton Laser System<br><b>Faction technology:</b> Instinct Training, Nullification Field<br><b>Flagship:</b> Loncara Ssodu: space cannon 5 (3 dice), reaches adjacent systems.</p><p><b>Tactics:</b> Take Diplomacy to expand safely. Use PDS to make attacks costly, and your influence to steer votes.</p></details>
+<details><summary class="sc"><b>Federation of Sol</b><small>Infantry and tokens; good for beginners</small></summary><p><b>Abilities</b></p><ul><li><b>Orbital Drop:</b> as an action, spend 1 strategy token to put 2 infantry on a planet you control.</li><li><b>Versatile:</b> gain 1 extra command token each status phase.</li></ul><p><b>Commodities:</b> 4<br><b>Starting units:</b> 2 carriers, 1 destroyer, 3 fighters, 5 infantry, 1 space dock<br><b>Starting technology:</b> Neural Motivator, Antimass Deflectors<br><b>Faction technology:</b> Spec Ops II (infantry), Advanced Carrier II<br><b>Flagship:</b> Genesis: places 1 infantry with it at the end of each status phase.</p><p><b>Tactics:</b> Expand fast in round 1. Use your extra tokens to act more often, and drop infantry to hold planets.</p></details>
+<details><summary class="sc"><b>Sardakk N’orr</b><small>Direct combat</small></summary><p><b>Abilities</b></p><ul><li><b>Unrelenting:</b> +1 to all your combat rolls.</li></ul><p><b>Commodities:</b> 3<br><b>Starting units:</b> 2 carriers, 1 cruiser, 5 infantry, 1 PDS, 1 space dock<br><b>Starting technology:</b> None<br><b>Faction technology:</b> Exotrireme II (dreadnought), Valkyrie Particle Weave<br><b>Flagship:</b> C’morran N’orr: your other ships in its system get +1.</p><p><b>Tactics:</b> Grab planets early and use the threat of your fleet in deals. Fight when it scores points, and get technology early to make up for starting with none.</p></details>
+<details><summary class="sc"><b>Universities of Jol-Nar</b><small>Technology; weak in combat</small></summary><p><b>Abilities</b></p><ul><li><b>Fragile:</b> −1 to all your combat rolls.</li><li><b>Brilliant:</b> when you pay for Technology’s secondary, you may use the primary instead.</li><li><b>Analytical:</b> skip 1 prerequisite on technology that isn’t a unit upgrade.</li></ul><p><b>Commodities:</b> 4<br><b>Starting units:</b> 1 dreadnought, 2 carriers, 1 fighter, 2 infantry, 2 PDS, 1 space dock<br><b>Starting technology:</b> Neural Motivator, Antimass Deflectors, Sarween Tools, Plasma Scoring<br><b>Faction technology:</b> E-Res Siphons, Spatial Conduit Cylinder<br><b>Flagship:</b> J.N.S. Hylarim: each natural 9 or 10 adds 2 extra hits.</p><p><b>Tactics:</b> Chase technology objectives. Avoid early fights, defend with PDS and build upgrades before attacking.</p></details>
 </section>
 <section data-t="Quick ref">
 <h2>Strategy cards</h2>
 <details><summary>How to play a card</summary><p>On your turn, take a strategic action to resolve your card’s <b>primary</b>. Then each other player, clockwise, may use the <b>secondary</b>. The card is then used up for the round. You must play it before you pass. Strategy tokens come from your strategy pool.</p></details>
 <details><summary class="sc"><b>1. Leadership</b><small>Gain command tokens</small></summary><p><b>Primary (you):</b> Gain 3 command tokens, plus 1 per 3 influence spent.</p><p><b>Secondary (others):</b> Gain 1 command token per 3 influence spent.<br><b>Cost:</b> 3 influence per token. No strategy token.</p><p><b>Pick it when:</b> You’re short of tokens.</p></details>
-<details><summary class="sc"><b>2. Diplomacy</b><small>Protect a system, ready planets</small></summary><p><b>Primary (you):</b> Choose a system with your planet (not Mecatol Rex); everyone else puts a command token there. Ready up to 2 planets.</p><p><b>Secondary (others):</b> Ready up to 2 planets.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to block an attack or reuse planets.</p></details>
+<details><summary class="sc"><b>2. Diplomacy</b><small>Protect a system, ready planets</small></summary><p><b>Primary (you):</b> Choose a system with your planet (not Mecatol Rex); everyone else puts a command token there.</p><p><b>Secondary (others):</b> Ready up to 2 planets.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to block an attack or reuse planets.</p></details>
 <details><summary class="sc"><b>3. Politics</b><small>Pick speaker, draw action cards</small></summary><p><b>Primary (you):</b> Give the speaker token to someone who isn’t speaker, draw 2 action cards, then look at the top 2 agendas and put each on the top or bottom.</p><p><b>Secondary (others):</b> Draw 2 action cards.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to control who chooses first next round.</p></details>
-<details><summary class="sc"><b>4. Construction</b><small>Build structures</small></summary><p><b>Primary (you):</b> <i>Thunder’s Edge:</i> place 1 structure, then either place another or use one space dock’s production.<br><i>Older:</i> place a PDS or space dock, then a PDS.</p><p><b>Secondary (others):</b> <i>Thunder’s Edge:</i> place 1 structure.<br><i>Older:</i> put the token in a system and place 1 PDS or space dock there.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to expand your building.</p></details>
+<details><summary class="sc"><b>4. Construction</b><small>Build structures</small></summary><p><b>Primary (you):</b> Place a PDS or space dock, then a PDS.</p><p><b>Secondary (others):</b> Put the token in a system and place 1 PDS or space dock there.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want to expand your building.</p></details>
 <details><summary class="sc"><b>5. Trade</b><small>Trade goods and commodities</small></summary><p><b>Primary (you):</b> Gain 3 trade goods, refill commodities, and choose who gets the secondary free.</p><p><b>Secondary (others):</b> Refill your commodities.<br><b>Cost:</b> 1 strategy token, free if the Trade player chooses you.</p><p><b>Pick it when:</b> You want money and something to bargain with.</p></details>
-<details><summary class="sc"><b>6. Warfare</b><small>Extra flexibility with tokens and fleets</small></summary><p><b>Primary (you):</b> <i>Thunder’s Edge:</i> a tactical action without placing a token, even where you already have one.<br><i>Older:</i> take back a token from the board and rearrange your tokens.</p><p><b>Secondary (others):</b> Produce in your home system (older card: at 1 home space dock).<br><b>Cost:</b> 1 strategy token plus build costs.</p><p><b>Pick it when:</b> You want to act twice with the same ships or system.</p></details>
+<details><summary class="sc"><b>6. Warfare</b><small>Extra flexibility with tokens and fleets</small></summary><p><b>Primary (you):</b> Take back a token from the board and rearrange your tokens.</p><p><b>Secondary (others):</b> Produce in your home system at 1 space dock.<br><b>Cost:</b> 1 strategy token plus build costs.</p><p><b>Pick it when:</b> You want to act twice with the same ships or system.</p></details>
 <details><summary class="sc"><b>7. Technology</b><small>Research</small></summary><p><b>Primary (you):</b> Research 1 technology, then a second for 6 resources.</p><p><b>Secondary (others):</b> Research 1 technology.<br><b>Cost:</b> 1 strategy token and 4 resources.</p><p><b>Pick it when:</b> You want upgrades or technology objectives.</p></details>
 <details><summary class="sc"><b>8. Imperial</b><small>Score points or draw a secret</small></summary><p><b>Primary (you):</b> Score 1 public objective you meet now. Then gain 1 point if you hold Mecatol Rex, otherwise draw a secret objective.</p><p><b>Secondary (others):</b> Draw 1 secret objective.<br><b>Cost:</b> 1 strategy token.</p><p><b>Pick it when:</b> You want extra points.</p></details>
 <h2>Units</h2>
 <p class="n">Roll a d10 per die. Hit on the combat number or higher. Faction sheets and upgrades override these.</p>
 <table><tr><th>Unit<th>Cost<th>Hit<th>Move<th>Carry
 <tr><td>Infantry<td>1 for 2<td>8<td>–<td>–
-<tr><td>Mech<td>2<td>6<td>–<td>–
 <tr><td>Fighter<td>1 for 2<td>9<td>–<td>–
 <tr><td>Destroyer<td>1<td>9<td>2<td>–
 <tr><td>Cruiser<td>2<td>7<td>2<td>–
@@ -121,77 +133,12 @@ summary.sc small{display:block;font:400 1rem/1.35 'Source Sans 3',system-ui,sans
 <tr><td>War sun<td>12<td>3 (×3)<td>2<td>6
 <tr><td>Flagship<td>8<td colspan="3">See your faction sheet</table>
 <h2>Space combat</h2>
-<ol><li>First round only: anti-fighter barrage</li><li>Attacker, then defender, may announce a retreat</li><li>Both roll</li><li>Both assign hits to their own units</li><li>Retreat, or repeat until one side is gone</li></ol>
+<ol><li>First round only: anti-fighter barrage</li><li>Defender, then attacker, may announce a retreat</li><li>Both roll</li><li>Both assign hits to their own units</li><li>Retreat, or repeat until one side is gone</li></ol>
 <p>Dreadnoughts, war suns and flagships can usually sustain damage to absorb 1 hit.</p>
-</section>
-<section data-t="Factions">
-<h2>Faction abilities & tactics</h2>
-<p class="n">Base-game faction abilities, with practical tips. Expansion components and faction upgrades may add options. Your faction sheet and current codex take precedence.</p>
-<details class="faction"><summary class="sc"><b>The Emirates of Hacan</b><small>Trade and negotiation</small></summary>
-<h3>Abilities</h3><ul>
-<li><b>Masters of Trade:</b> Resolve the Trade strategy card secondary without spending a command token.</li>
-<li><b>Guild Ships:</b> Negotiate transactions with players even when you are not neighbours.</li>
-<li><b>Arbiters:</b> You may exchange action cards as part of transactions.</li>
-</ul><h3>Tactics</h3><ul>
-<li>Offer commodity exchanges early; six commodities give you strong bargaining power.</li>
-<li>Trade beyond your neighbours and negotiate deals that support objectives, not just income.</li>
-<li>Keep a reserve of trade goods for technology, fleets and scoring requirements.</li>
-</ul><h3>Watch out for</h3><ul>
-<li>Do not give away victory-critical action cards or fund a rival’s winning turn.</li>
-<li>Your economy is powerful, but you still need planets and objectives.</li>
-</ul></details>
-<details class="faction"><summary class="sc"><b>The Xxcha Kingdom</b><small>Defence and political leverage</small></summary>
-<h3>Abilities</h3><ul>
-<li><b>Peace Accords:</b> After you resolve the primary or secondary ability of Diplomacy, you may gain control of one planet other than Mecatol Rex that does not contain units and is in a system adjacent to a planet you control.</li>
-<li><b>Quash:</b> When an agenda is revealed, you may spend 1 token from your strategy pool to discard that agenda and reveal another.</li>
-</ul><h3>Tactics</h3><ul>
-<li>Use Diplomacy to protect a valuable system and look for a nearby unoccupied planet to claim with Peace Accords.</li>
-<li>Build a defensible position with PDS and your faction flagship; discourage attacks without spending your entire economy on war.</li>
-<li>Reserve a strategy token for Quash when an agenda could seriously hurt your position.</li>
-</ul><h3>Watch out for</h3><ul>
-<li>Peace Accords cannot take a planet with units or Mecatol Rex.</li>
-<li>Avoid overinvesting in defence while falling behind on objectives.</li>
-</ul></details>
-<details class="faction"><summary class="sc"><b>The Federation of Sol</b><small>Expansion and ground control</small></summary>
-<h3>Abilities</h3><ul>
-<li><b>Orbital Drop:</b> ACTION: Spend 1 token from your strategy pool to place 2 infantry from reinforcements on 1 planet you control.</li>
-<li><b>Versatile:</b> When you gain command tokens during the status phase, gain 1 additional command token.</li>
-</ul><h3>Tactics</h3><ul>
-<li>Use your strong starting carriers and infantry to claim multiple planets early.</li>
-<li>Reinforce important planets with Orbital Drop, especially contested objectives.</li>
-<li>Exploit your extra command token each status phase to keep expanding and following useful secondaries.</li>
-</ul><h3>Watch out for</h3><ul>
-<li>Orbital Drop is a component action, not a tactical move.</li>
-<li>Do not leave fleets exposed while concentrating only on ground troops.</li>
-</ul></details>
-<details class="faction"><summary class="sc"><b>Sardakk N’orr</b><small>Combat and conquest</small></summary>
-<h3>Abilities</h3><ul>
-<li><b>Unrelenting:</b> Apply +1 to the result of each of your units’ combat rolls.</li>
-</ul><h3>Tactics</h3><ul>
-<li>Take advantage of your combat bonus, but build enough carriers and movement to reach objectives.</li>
-<li>Choose fights that secure useful planets, rather than fighting only because you are favoured.</li>
-<li>Use upgraded Exotrireme dreadnoughts and Valkyrie Particle Weave when their technology requirements and your objectives justify the investment.</li>
-</ul><h3>Watch out for</h3><ul>
-<li>You start without technology; plan research carefully.</li>
-<li>A combat advantage does not compensate for poor positioning or weak transport capacity.</li>
-</ul></details>
-<details class="faction"><summary class="sc"><b>The Universities of Jol-Nar</b><small>Research and flexible technology</small></summary>
-<h3>Abilities</h3><ul>
-<li><b>Fragile:</b> Apply -1 to the result of each of your units’ combat rolls.</li>
-<li><b>Brilliant:</b> When you spend a command token on the Technology strategy card secondary, you may resolve its primary instead.</li>
-<li><b>Analytical:</b> When researching a non-unit-upgrade technology, you may ignore 1 prerequisite.</li>
-</ul><h3>Tactics</h3><ul>
-<li>Budget for Technology secondaries: Brilliant lets you gain the primary effect even without choosing the card.</li>
-<li>Research towards public objectives and useful upgrades, using Analytical to skip a prerequisite where allowed.</li>
-<li>Defend key systems with positioning, PDS and adequate fleets; Fragile makes direct combat riskier.</li>
-</ul><h3>Watch out for</h3><ul>
-<li>Analytical does not apply to unit upgrades.</li>
-<li>Do not research technologies without a scoring or strategic purpose.</li>
-</ul></details>
 </section>
 </main>
 <script>
-const items=["Pick factions and colors; take faction sheets, units and cards","Choose a speaker at random","Put Mecatol Rex in the center with the custodians token on it","Build the map (see above), placing home systems","Shuffle action, agenda, objective and strategy decks or cards","Thunder’s Edge: use its Construction and Warfare cards and place its expedition token","Place starting units and take starting technologies from your faction sheet","Each player: 3 tactic, 3 fleet, 2 strategy tokens","Take your home planet cards and starting promissory notes","Deal 2 secret objectives each; keep 1","Lay out 5 stage I and 5 stage II objectives face down","Reveal the first 2 stage I objectives"];
+const items=["Pick factions and colors; take faction sheets, units and cards","Choose a speaker at random","Put Mecatol Rex in the center with the custodians token on it","Build the map (see above), placing home systems","Shuffle action, agenda, objective and strategy decks or cards","Place starting units and take starting technologies from your faction sheet","Each player: 3 tactic, 3 fleet, 2 strategy tokens","Take your home planet cards and starting promissory notes","Deal 2 secret objectives each; keep 1","Lay out 5 stage I and 5 stage II objectives face down","Reveal the first 2 stage I objectives"];
 const get=()=>{try{return JSON.parse(localStorage.getItem('ti'))||{}}catch(e){return{}}},save=v=>{try{localStorage.setItem('ti',JSON.stringify(v))}catch(e){}};
 let done=get();
 const list=document.getElementById('list');
